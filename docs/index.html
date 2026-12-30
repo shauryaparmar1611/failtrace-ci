@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Explore a local, read-only GitHub Actions triage agent. Inspect nine real fixture reports, their evidence, and the benchmark behind them.">
+  <meta name="theme-color" content="#0b0b0b">
+  <title>Failtrace CI — Follow the evidence</title>
+  <link rel="icon" type="image/png" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAgUlEQVR4nO2XQQpAIQhEPYOH6fadrQ8toqCInxNj4GJWLeZho6jkkmShAtbU57bpFoZhPkCwzBtEADDNqwLgHQBVbaJV4AbE7y9AQxxlAAlxHEIUhKkLEBDmNrRCvFsBagaoXUCdA9RJuDPv32eCZiAAkHKxlAaAi9NMPBynlPP8A1p8H5qegcrKAAAAAElFTkSuQmCC">
+  <link rel="stylesheet" href="styles.css">
+  <script src="fixture-data.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body id="top">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="wordmark" href="#top">
+        <span class="mark" aria-hidden="true">›_</span>
+        <span>Failtrace CI</span>
+      </a>
+      <nav class="site-nav" aria-label="Main navigation">
+        <a href="#workbench">Workbench</a>
+        <a href="#benchmark">Benchmark</a>
+        <a class="nav-action" href="#local">Run locally <span aria-hidden="true">↗</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero container" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow">Local GitHub Actions triage</p>
+        <h1 id="hero-title">Find the failed step.<br><em>Follow the evidence.</em></h1>
+        <p class="hero-description">A read-only Python agent that investigates failed workflows, cites the lines behind its diagnosis, and tells you what to check next.</p>
+        <a class="primary-link" href="#workbench">Explore the workbench <span aria-hidden="true">↓</span></a>
+      </div>
+      <aside class="run-preview" aria-label="Missing dependency fixture preview">
+        <div class="preview-header">
+          <span>PYTHON CI <span class="preview-run">/ RUN #101</span></span>
+          <span class="preview-status">Failed run</span>
+        </div>
+        <ol class="preview-steps">
+          <li><span class="step-icon" aria-hidden="true">✓</span><span>Check out repository</span><span class="preview-index" aria-hidden="true">01</span></li>
+          <li><span class="step-icon" aria-hidden="true">✓</span><span>Install dependencies</span><span class="preview-index" aria-hidden="true">02</span></li>
+          <li class="preview-failed"><span class="step-icon" aria-hidden="true">×</span><span>Import application</span><span class="preview-index" aria-hidden="true">03</span></li>
+        </ol>
+        <div class="preview-evidence">
+          <span class="preview-label">Cited log line</span>
+          <div><span class="preview-line" aria-hidden="true">05</span><code>ModuleNotFoundError: No module named 'httpx'</code></div>
+        </div>
+      </aside>
+    </section>
+
+    <section id="workbench" class="workbench-section" aria-labelledby="workbench-title">
+      <div class="container">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Interactive demo</p>
+            <h2 id="workbench-title">The workbench</h2>
+          </div>
+          <p>Browse nine saved fixture reports from the scripted driver. Select a citation to jump to the line the agent read.</p>
+        </div>
+        <div class="workbench">
+          <aside class="case-rail">
+            <h3>Fixture runs</h3>
+            <div id="case-list" class="case-list" role="group" aria-label="Choose a fixture run"></div>
+          </aside>
+          <div class="case-main" aria-labelledby="case-title">
+            <div class="case-header">
+              <div>
+                <p class="case-meta" id="case-meta"></p>
+                <h3 id="case-title">Loading fixture report</h3>
+              </div>
+              <span id="case-status" class="case-status"></span>
+            </div>
+            <div id="case-summary" class="case-summary" aria-live="polite" aria-atomic="true">
+              <div>
+                <h4>Diagnosis</h4>
+                <p id="case-diagnosis"></p>
+              </div>
+              <div>
+                <h4>Next action</h4>
+                <p id="case-action"></p>
+              </div>
+            </div>
+            <div class="citation-strip">
+              <h4>Evidence</h4>
+              <div id="citations" class="citations"></div>
+            </div>
+            <div class="inspector">
+              <div class="inspector-header">
+                <div class="tabs" role="tablist" aria-label="Inspection details">
+                  <button id="source-tab" type="button" role="tab" aria-selected="true" aria-controls="source-panel">Source</button>
+                  <button id="trace-tab" type="button" role="tab" aria-selected="false" aria-controls="trace-panel" tabindex="-1">Tool trace</button>
+                </div>
+                <label class="source-picker" id="source-picker">
+                  <span class="sr-only">Inspected source</span>
+                  <select id="source-select"></select>
+                </label>
+              </div>
+              <div id="source-panel" role="tabpanel" aria-labelledby="source-tab" tabindex="0">
+                <ol class="source-lines" id="source-lines" aria-label="Numbered source lines"></ol>
+              </div>
+              <div id="trace-panel" role="tabpanel" aria-labelledby="trace-tab" tabindex="0" hidden>
+                <ol class="trace-list" id="trace-list"></ol>
+              </div>
+            </div>
+          </div>
+        </div>
+        <noscript><p class="notice">Enable JavaScript to browse the saved reports. The benchmark and local commands are available below.</p></noscript>
+      </div>
+    </section>
+
+    <section id="benchmark" class="container benchmark" aria-labelledby="benchmark-title">
+      <div class="benchmark-intro">
+        <p class="eyebrow">Fixture evaluation</p>
+        <h2 id="benchmark-title">Measured on nine cases.</h2>
+        <p>The benchmark checks the failed step, expected diagnosis, and whether cited text matches an inspected line. The scores describe these fixtures and their expected outcomes.</p>
+      </div>
+      <table>
+        <caption class="sr-only">Latest nine-fixture comparison</caption>
+        <thead>
+          <tr><th scope="col">Metric</th><th scope="col">Scripted</th><th scope="col">Ollama</th></tr>
+        </thead>
+        <tbody>
+          <tr class="benchmark-key"><th scope="row">Expected outcomes</th><td>9/9</td><td>9/9</td></tr>
+          <tr><th scope="row">Correct diagnosis</th><td>6/6</td><td>6/6</td></tr>
+          <tr><th scope="row">Relevant, exact citations</th><td>11/11</td><td>12/12</td></tr>
+          <tr><th scope="row">Uncertainty identified</th><td>3/3</td><td>3/3</td></tr>
+          <tr><th scope="row">Investigation errors</th><td>0/9</td><td>0/9</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="local" class="local-section" aria-labelledby="local-title">
+      <div class="container local-inner">
+        <div>
+          <p class="eyebrow">From the repository root</p>
+          <h2 id="local-title">Run it locally.</h2>
+          <p>Use Python 3.10 or newer. The scripted demo and benchmark run offline with the standard library.</p>
+        </div>
+        <div class="command-list">
+          <div class="command">
+            <div class="command-heading"><h3>Inspect a failure</h3><button type="button" class="copy-button" data-copy="demo-command">Copy</button></div>
+            <code id="demo-command">python -B -m ci_triage --fixture missing-dependency</code>
+          </div>
+          <div class="command">
+            <div class="command-heading"><h3>Reproduce the benchmark</h3><button type="button" class="copy-button" data-copy="benchmark-command">Copy</button></div>
+            <code id="benchmark-command">python -B -m ci_triage.evaluate</code>
+          </div>
+          <p id="copy-status" class="sr-only" role="status"></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <a class="wordmark" href="#top"><span class="mark" aria-hidden="true">›_</span><span>Failtrace CI</span></a>
+      <nav class="footer-links" aria-label="Project links">
+        <a href="https://github.com/shauryaparmar1611/failtrace-ci">Source on GitHub <span aria-hidden="true">↗</span></a>
+        <a href="https://github.com/pytest-dev/pytest/actions/runs/52489257254/attempts/1">Verified public test run <span aria-hidden="true">↗</span></a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>

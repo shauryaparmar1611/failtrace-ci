@@ -1,0 +1,4 @@
+Run ruff check .
+src/report.py:4:8: F401 `json` imported but unused
+Found 1 error.
+Error: Process completed with exit code 1.

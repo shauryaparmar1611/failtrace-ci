@@ -1,0 +1,16 @@
+{
+  "run_id": 106,
+  "workflow": "CI",
+  "conclusion": "failure",
+  "steps": [
+    {
+      "id": "install-package",
+      "job": "test",
+      "number": 1,
+      "name": "Install project",
+      "conclusion": "failure",
+      "log_complete": true
+    }
+  ],
+  "allowed_files": []
+}

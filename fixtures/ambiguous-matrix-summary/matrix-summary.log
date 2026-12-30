@@ -1,0 +1,6 @@
+Run python ci/check_shards.py
+Aggregating saved output from completed shards
+shard-alpha: ModuleNotFoundError: No module named 'httpx'
+shard-beta: AssertionError: assert 0 == 1
+Coordinator could not retrieve shard completion metadata.
+Error: Process completed with exit code 1.

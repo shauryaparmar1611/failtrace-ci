@@ -1,0 +1,16 @@
+{
+  "run_id": 108,
+  "workflow": "CI",
+  "conclusion": "failure",
+  "steps": [
+    {
+      "id": "matrix-summary",
+      "job": "test",
+      "number": 1,
+      "name": "Summarize test shards",
+      "conclusion": "failure",
+      "log_complete": true
+    }
+  ],
+  "allowed_files": []
+}

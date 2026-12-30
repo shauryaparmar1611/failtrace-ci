@@ -1,0 +1,10 @@
+{
+  "run_id": 103,
+  "workflow": "Python CI",
+  "conclusion": "failure",
+  "steps": [
+    {"id": "checkout", "job": "lint", "number": 1, "name": "Check out repository", "conclusion": "success"},
+    {"id": "ruff", "job": "lint", "number": 2, "name": "Run Ruff", "conclusion": "failure", "log_complete": true}
+  ],
+  "allowed_files": ["pyproject.toml"]
+}

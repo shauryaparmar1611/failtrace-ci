@@ -1,0 +1,10 @@
+{
+  "run_id": 104,
+  "workflow": "Python CI",
+  "conclusion": "failure",
+  "steps": [
+    {"id": "checkout", "job": "build", "number": 1, "name": "Check out repository", "conclusion": "success"},
+    {"id": "package", "job": "build", "number": 2, "name": "Build package", "conclusion": "failure", "log_complete": false}
+  ],
+  "allowed_files": []
+}

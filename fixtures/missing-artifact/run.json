@@ -1,0 +1,16 @@
+{
+  "run_id": 109,
+  "workflow": "CI",
+  "conclusion": "failure",
+  "steps": [
+    {
+      "id": "download-dist",
+      "job": "publish",
+      "number": 1,
+      "name": "Download dist artifact",
+      "conclusion": "failure",
+      "log_complete": true
+    }
+  ],
+  "allowed_files": []
+}

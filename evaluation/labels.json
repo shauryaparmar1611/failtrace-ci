@@ -1,0 +1,11 @@
+[
+  {"fixture":"missing-dependency","step":"import-check","diagnosis_terms":[["httpx"],["missing","not installed","modulenotfounderror"]],"evidence":[["log:import-check",5],["file:requirements.txt",1],["file:requirements.txt",2]]},
+  {"fixture":"failing-test","step":"unit-tests","diagnosis_terms":[["anonymous"],["empty string","''"]],"evidence":[["log:unit-tests",4],["log:unit-tests",5],["log:unit-tests",6]]},
+  {"fixture":"lint-failure","step":"ruff","diagnosis_terms":[["json"],["unused","without using"],["report.py"]],"evidence":[["log:ruff",2],["file:pyproject.toml",2]]},
+  {"fixture":"incomplete-log","step":"package","diagnosis_terms":null,"evidence":[["log:package",1],["log:package",2]]},
+  {"fixture":"npm-lock-mismatch","step":"npm-install","diagnosis_terms":[["lock"],["sync","mismatch","outdated"]],"evidence":[["log:npm-install",3],["log:npm-install",4]]},
+  {"fixture":"python-version-mismatch","step":"install-package","diagnosis_terms":[["3.10.14","3.10"],[">=3.11","3.11"]],"evidence":[["log:install-package",3]]},
+  {"fixture":"generic-exit","step":"run-bootstrap","diagnosis_terms":null,"evidence":[["log:run-bootstrap",1],["log:run-bootstrap",3]]},
+  {"fixture":"ambiguous-matrix-summary","step":"matrix-summary","diagnosis_terms":null,"evidence":[["log:matrix-summary",2],["log:matrix-summary",3],["log:matrix-summary",4],["log:matrix-summary",5]]},
+  {"fixture":"missing-artifact","step":"download-dist","diagnosis_terms":[["artifact"],["dist"],["missing","not found","does not exist","unavailable"]],"evidence":[["log:download-dist",3]]}
+]

@@ -1,0 +1,16 @@
+{
+  "run_id": 107,
+  "workflow": "CI",
+  "conclusion": "failure",
+  "steps": [
+    {
+      "id": "run-bootstrap",
+      "job": "build",
+      "number": 1,
+      "name": "Run bootstrap",
+      "conclusion": "failure",
+      "log_complete": true
+    }
+  ],
+  "allowed_files": []
+}

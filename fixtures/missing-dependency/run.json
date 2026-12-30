@@ -1,0 +1,11 @@
+{
+  "run_id": 101,
+  "workflow": "Python CI",
+  "conclusion": "failure",
+  "steps": [
+    {"id": "checkout", "job": "test", "number": 1, "name": "Check out repository", "conclusion": "success"},
+    {"id": "install", "job": "test", "number": 2, "name": "Install dependencies", "conclusion": "success"},
+    {"id": "import-check", "job": "test", "number": 3, "name": "Import application", "conclusion": "failure", "log_complete": true}
+  ],
+  "allowed_files": ["requirements.txt"]
+}

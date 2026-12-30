@@ -1,0 +1,5 @@
+Run npm ci
+npm error code EUSAGE
+npm error npm ci can only install packages when your package.json and package-lock.json are in sync.
+npm error Missing: vite@6.1.0 from lock file
+Error: Process completed with exit code 1.

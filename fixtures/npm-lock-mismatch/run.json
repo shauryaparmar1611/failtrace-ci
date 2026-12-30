@@ -1,0 +1,16 @@
+{
+  "run_id": 105,
+  "workflow": "CI",
+  "conclusion": "failure",
+  "steps": [
+    {
+      "id": "npm-install",
+      "job": "frontend",
+      "number": 1,
+      "name": "Install frontend dependencies",
+      "conclusion": "failure",
+      "log_complete": true
+    }
+  ],
+  "allowed_files": []
+}

@@ -1,0 +1,4 @@
+Run python -m pip install .
+Processing .
+ERROR: Package 'demo-utils' requires a different Python: 3.10.14 not in '>=3.11'
+Error: Process completed with exit code 1.

@@ -1,0 +1,10 @@
+{
+  "run_id": 102,
+  "workflow": "Python CI",
+  "conclusion": "failure",
+  "steps": [
+    {"id": "install", "job": "test", "number": 1, "name": "Install dependencies", "conclusion": "success"},
+    {"id": "unit-tests", "job": "test", "number": 2, "name": "Run unit tests", "conclusion": "failure", "log_complete": true}
+  ],
+  "allowed_files": []
+}

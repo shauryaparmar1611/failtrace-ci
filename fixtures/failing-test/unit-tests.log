@@ -1,0 +1,8 @@
+Run python -m pytest -q
+..F
+____________________ test_whitespace_name_uses_default ____________________
+>       assert display_name("   ") == "Anonymous"
+E       AssertionError: assert '' == 'Anonymous'
+FAILED tests/test_profiles.py::test_whitespace_name_uses_default
+1 failed, 2 passed
+Error: Process completed with exit code 1.
