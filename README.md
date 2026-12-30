@@ -1,5 +1,7 @@
 # Failtrace CI
 
+[**Open the live Failtrace CI demo**](https://shauryaparmar1611.github.io/failtrace-ci/)
+
 Give this local Python agent a failed GitHub Actions run or an offline example. It identifies a failed step, quotes the lines behind its diagnosis, and suggests a next action. When the available evidence stops short of an explanation, it reports uncertainty and says what to collect.
 
 ## Portfolio website
@@ -11,7 +13,7 @@ On Windows, double-click [Start.cmd](Start.cmd) in the repository root to open t
 python -B -m ci_triage.site_data --check
 ```
 
-Run `python -B -m ci_triage.site_data` to refresh the demo after changing the fixtures or scripted driver. The `docs/` folder is self-contained and can be published as a static site, including with GitHub Pages.
+Run `python -B -m ci_triage.site_data` to refresh the demo after changing the fixtures or scripted driver. GitHub Pages publishes the website from the `docs/` folder on `main`.
 
 ## Quick start in PowerShell
 
